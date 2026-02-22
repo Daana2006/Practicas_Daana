@@ -1,0 +1,190 @@
+:root{
+    --color-tarjeta:rgb(12, 128, 163);
+    --color-texto:  rgb(255, 255, 255);
+    --color-fondo: rgb(210, 210, 210);
+    --color-perfil: rgb(0, 0, 0);
+}
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+body {
+    background-color: var(--color-fondo);
+    text-align: center;
+    font-family: 'poppins', sans-serif;
+}
+header{
+    background-color: var(--color-tarjeta);
+    padding: 40px;
+    color: var(--color-texto);
+}
+
+#card_info {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+}
+
+#card_info .card_perfil{
+    display: flex;
+    flex-direction: column;
+    width: 400px;
+    text-align: center;
+    padding: 15px;
+    background:var(--color-tarjeta);
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    transition: transform 0.5s ease;
+    align-items: center;
+    gap: 10px;
+}
+
+#card_info .card_perfil:hover{
+    transform:scale(1.09);
+    cursor: pointer;
+}
+
+/*COMPONENTES CREADOS*/
+#card_info .ver_publicaciones{
+    align-self: flex-end;
+    color: var(--color-texto);
+    text-decoration: underline;
+    cursor: pointer;
+}
+#card_info .id_perfil{
+    width: 100px;
+    height: 100px;
+    background-color: var(--color-perfil);
+    border-radius: 50%;
+    color: var(--color-texto);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 5px solid white;
+}
+.nombre_perfil{
+    font-weight: bold;
+    font-size: 20px;
+    color: var(--color-texto);
+}
+
+.oculto {
+    display: none;
+}
+
+/*MODAL DISEÑO*/
+#modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 1000;
+}
+#modal.activo {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+#titulo_modal{
+    color: var(--color-texto);
+    font-size: 40px;
+    position: relative;
+}
+
+#icono_cerrar {
+    color: var(--color-texto);
+    font-size: 30px;
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    cursor: pointer;
+    z-index: 1100;
+}
+
+.modal-contenido {
+    position: relative;
+    width: 90%;
+    max-width: 900px;
+    height: 90%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 20px;
+    background-color: var(--color-fondo);
+    border-radius: 15px;
+    padding: 20px;
+    overflow-y: auto; 
+    z-index: 100;
+}
+
+.modal-contenido .card_public {
+    background: var(--color-tarjeta);
+    box-shadow: 0 3px 7px rgba(0,0,0,0.1);
+    border-radius: 10px;
+    padding: 25px;
+    height: 230px;
+    display: inline-block;
+    justify-content: space-between;
+
+    transition: transform 0.2s ease;
+}
+
+.modal-contenido .card_public:hover{
+    transform:scale(1.05);
+    cursor: pointer;
+}
+
+.modal-contenido .title_public {
+    font-size: 18px;
+    font-weight: bold;
+    padding: 20px;
+}
+.modal-contenido .info_public {
+    padding: 20px;
+    font-size: 14px;
+    text-align: justify;
+}
+
+@media (max-width: 900px){
+    #titulo_modal{
+    font-size: 30px;
+    }
+}
+@media (max-width: 750px){
+    #titulo_modal{
+        font-size: 18px;
+        position: absolute;
+        top: 50px;
+        text-align: center;
+    }
+    .modal-contenido {
+        position: absolute;
+        height: 80%;
+        top: 90px;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+    .modal-contenido .card_public {
+        height: 140px;
+    }
+    .modal-contenido .title_public {
+        font-size: 14px;
+        padding: 10px;
+    }
+    .modal-contenido .info_public {
+        padding: 10px;
+        font-size: 12px;
+    }
+}
